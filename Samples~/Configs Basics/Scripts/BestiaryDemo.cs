@@ -7,7 +7,7 @@ using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
 using UnityEngine.ResourceManagement.ResourceLocations;
-using UnityEngine.UI;
+using UnityEngine.UIElements;
 using Object = UnityEngine.Object;
 
 namespace Kott.Configs.Basics
@@ -36,8 +36,8 @@ namespace Kott.Configs.Basics
         private readonly List<AsyncOperationHandle> _iconHandles = new();
 
         private ConfigProvider _configs;
-        private Text _status;
-        private RectTransform _entries;
+        private Label _status;
+        private VisualElement _entries;
         private string _warning;
 
         private string OverridePath => Path.Combine(Application.persistentDataPath, _overrideFile);
@@ -85,7 +85,7 @@ namespace Kott.Configs.Basics
         private void ShowBestiary()
         {
             ReleaseIcons();
-            BasicsUI.Clear(_entries);
+            _entries.Clear();
 
             List<BestiaryEntry> entries;
             try
@@ -100,8 +100,8 @@ namespace Kott.Configs.Basics
 
             foreach (BestiaryEntry entry in entries)
             {
-                RectTransform card = BasicsUI.Row(_entries, false, BasicsUI.PanelColor, entry.Enemy.ID);
-                // tinted placeholder until the sprite is loaded
+                VisualElement card = BasicsUI.Row(_entries, BasicsUI.PanelColor);
+                // colored placeholder until the sprite is loaded
                 Image icon = BasicsUI.Icon(card, 96f, entry.Element.Color);
                 LoadIcon(entry.Enemy, icon);
                 BasicsUI.Label(card, Describe(entry), 24);
@@ -147,13 +147,14 @@ namespace Kott.Configs.Basics
             _iconHandles.Add(locations);
             locations.Completed += handle =>
             {
-                if (!image || handle.Status != AsyncOperationStatus.Succeeded || handle.Result.Count == 0) return;
+                // no panel: the entry was removed by a reload
+                if (image.panel == null || handle.Status != AsyncOperationStatus.Succeeded || handle.Result.Count == 0) return;
 
                 _iconHandles.Add(enemy.Icon.LoadAssetAsync(sprite =>
                 {
-                    if (!image || !sprite) return;
+                    if (image.panel == null || !sprite) return;
                     image.sprite = sprite;
-                    image.color = Color.white;
+                    image.style.backgroundColor = Color.clear;
                 }));
             };
         }
@@ -211,22 +212,20 @@ namespace Kott.Configs.Basics
 
         private void BuildUI()
         {
-            BasicsUI.CreateEventSystem(transform);
-            RectTransform canvas = BasicsUI.CreateCanvas("Canvas", transform);
-            RectTransform column = BasicsUI.Column(canvas, 1500f);
+            VisualElement root = BasicsUI.CreateDocument("UI", transform);
+            VisualElement column = BasicsUI.Column(root, 1500f);
 
             BasicsUI.Label(column, "<b>Bestiary</b>", 44, TextAnchor.MiddleCenter);
             _status = BasicsUI.Label(column, "Loading…", 24);
 
-            RectTransform buttons = BasicsUI.Row(column);
+            VisualElement buttons = BasicsUI.Row(column);
             BasicsUI.Button(buttons, "Reload", Reload);
             BasicsUI.Button(buttons, "Write example override", WriteOverride);
             BasicsUI.Button(buttons, "Open override folder", OpenOverrideFolder);
             BasicsUI.Button(buttons, "Delete override", DeleteOverride);
 
-            _entries = BasicsUI.Column(column, 0f, name: "Entries");
-            VerticalLayoutGroup layout = _entries.GetComponent<VerticalLayoutGroup>();
-            layout.padding = new RectOffset(0, 0, 8, 0);
+            _entries = new VisualElement();
+            column.Add(_entries);
         }
 
         // forwards everything to the console and remembers the last warning (e.g. a broken override file)

@@ -42,8 +42,8 @@ Alternatively from git URLs. Unity can't resolve the Utilities dependency from a
 *Package Manager > + > Install package from git URL*, add in order:
 
 ```
-https://github.com/Kott-Games/package-utilities.git#v1.0.0
-https://github.com/Kott-Games/package-configs.git#v1.0.1
+https://github.com/Kott-Games/package-utilities.git#v2.0.0
+https://github.com/Kott-Games/package-configs.git#v1.0.2
 ```
 
 Addressables and Newtonsoft JSON are installed as dependencies. Optional packages unlock more:
