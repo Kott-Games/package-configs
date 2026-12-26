@@ -26,7 +26,7 @@
   "samples": [
     {
       "displayName": "Configs Basics",
-      "description": "A bestiary from one config set: template assets and a JSON file, subtypes, template and Addressables asset references, an enum mapping, and layered loaders with an override file you can edit while playing. Works without Scopes; needs uGUI.",
+      "description": "A bestiary from one config set: template assets and a JSON file, subtypes, template and Addressables asset references, an enum mapping, and layered loaders with an override file you can edit while playing. Works without Scopes; needs UI Toolkit.",
       "path": "Samples~/Configs Basics"
     }
   ]

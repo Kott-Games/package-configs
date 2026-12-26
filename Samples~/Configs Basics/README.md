@@ -4,13 +4,12 @@ A bestiary built from one config set: enemies, bosses, items and elements as tem
 baked into one payload and loaded at runtime from two layers. Change the data while playing and reload,
 without a new build.
 
-Works without Scopes: the scene loads the configs with a plain `ConfigProvider`. UI is uGUI built in code, so
+Works without Scopes: the scene loads the configs with a plain `ConfigProvider`. UI is UI Toolkit built in code, so
 the scene stays tiny and the code stays the point.
 
 ## Requirements
 
-- uGUI (`com.unity.ugui`).
-- Active Input Handling set to *Input Manager (Old)* or *Both* (Project Settings > Player), for the buttons.
+- UI Toolkit runtime module (`com.unity.modules.uielements`; Package Manager > Built-in).
 
 ## Run it
 
@@ -71,7 +70,7 @@ Configs/                         config set ConfigsBasics (its folder = the fold
              Swarm.json          Rat, Bat and the boss Rat King as JSON templates
 ```
 
-New templates: *Assets > Create > Configs Basics > …* anywhere under `Configs/`, then push.
+New templates: *Assets > Create > Configs Basics > ï¿½* anywhere under `Configs/`, then push.
 
 ## What to look at
 
